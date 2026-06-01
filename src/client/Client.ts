@@ -5,6 +5,7 @@ import { MessagesEndpoint } from '../rest/endpoints/messages';
 import { CommandsEndpoint } from '../rest/endpoints/commands';
 import { Interaction } from '../structures/Interaction';
 import { Logger, type LogLevel } from '../utils/Logger';
+import { VoiceClient } from '../voice/VoiceClient';
 import type {
   ReadyPayload,
   MessageCreatePayload,
@@ -43,6 +44,9 @@ export class Client extends EventEmitter<ClientEvents> {
 
   /** Send, edit and delete messages in channels. */
   readonly messages: MessagesEndpoint;
+
+  /** Join voice channels and play audio. */
+  readonly voice: VoiceClient;
 
   /**
    * Register and manage slash commands.
@@ -83,6 +87,7 @@ export class Client extends EventEmitter<ClientEvents> {
     );
 
     this.messages = new MessagesEndpoint(this.rest);
+    this.voice = new VoiceClient(this.rest);
 
     this._bindGatewayEvents();
   }
@@ -97,8 +102,9 @@ export class Client extends EventEmitter<ClientEvents> {
     return this;
   }
 
-  /** Disconnects from the gateway and cleans up. */
+  /** Disconnects from the gateway, leaves all voice channels, and cleans up. */
   destroy(): void {
+    this.voice.leaveAll().catch(() => {});
     this.gateway.destroy();
     this.removeAllListeners();
     this.logger.info('Bot durduruldu');

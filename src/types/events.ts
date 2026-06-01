@@ -63,6 +63,18 @@ export interface PartialServerMemberData {
   serverId: string;
 }
 
+// ─── VOICE ────────────────────────────────────────────────────────────────────
+
+export interface VoiceJoinData {
+  channelId: string;
+  serverId: string;
+}
+
+export interface VoiceLeaveData {
+  channelId: string;
+  serverId: string;
+}
+
 // ─── CLIENT EVENT MAP ─────────────────────────────────────────────────────────
 
 export interface ClientEvents {
@@ -73,6 +85,8 @@ export interface ClientEvents {
   interactionCreate: [interaction: Interaction];
   serverMemberAdd: [member: ServerMemberData];
   serverMemberRemove: [member: PartialServerMemberData];
+  voiceJoin: [data: VoiceJoinData];
+  voiceLeave: [data: VoiceLeaveData];
   disconnect: [reason: string];
   reconnect: [];
   error: [error: Error];

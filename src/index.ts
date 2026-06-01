@@ -2,6 +2,10 @@
 export { Client } from './client/Client';
 export type { ClientOptions } from './client/Client';
 
+// ─── Voice ────────────────────────────────────────────────────────────────────
+export { VoiceClient } from './voice/VoiceClient';
+export { VoiceConnection } from './voice/VoiceConnection';
+
 // ─── Builders ─────────────────────────────────────────────────────────────────
 export { SlashCommandBuilder } from './builders/SlashCommandBuilder';
 export type { CommandData, CommandOptionData, CommandOptionChoice } from './builders/SlashCommandBuilder';
@@ -21,6 +25,8 @@ export type {
   MessageDeleteData,
   ServerMemberData,
   PartialServerMemberData,
+  VoiceJoinData,
+  VoiceLeaveData,
   ClientEvents,
 } from './types/events';
 

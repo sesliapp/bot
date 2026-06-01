@@ -22,6 +22,7 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@livekit/rtc-node": "^0.13.29",
     "eventemitter3": "^5.0.1",
     "socket.io-client": "^4.7.5"
   },
