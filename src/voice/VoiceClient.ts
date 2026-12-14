@@ -1,5 +1,6 @@
 import { Readable } from 'stream';
 import { VoiceConnection } from './VoiceConnection';
+import { BotApiError } from '../rest/RestClient';
 import type { RestClient } from '../rest/RestClient';
 
 interface JoinResponse {
@@ -24,8 +25,9 @@ export class VoiceClient {
       return await this.rest.get<{ channelId: string; serverId: string }>(
         `/bot/voice/users/${userId}/channel`,
       );
-    } catch {
-      return null;
+    } catch (error) {
+      if (error instanceof BotApiError && error.status === 404) return null;
+      throw error;
     }
   }
 
@@ -80,5 +82,20 @@ export class VoiceClient {
   async playIn(channelId: string, pcmStream: Readable): Promise<void> {
     const connection = await this.join(channelId);
     await connection.play(pcmStream);
+  }
+
+  /**
+   * Stops ongoing playback in a voice channel, if the bot is currently playing there.
+   * The pending play()/playIn() call resolves shortly after this is called — it does
+   * not leave the channel, call leave() separately if that's also wanted.
+   *
+   * @returns true if playback was stopped, false if the bot wasn't playing there.
+   */
+  stop(channelId: string): boolean {
+    const connection = this.connections.get(channelId);
+    if (!connection || !connection.isPlaying) return false;
+
+    connection.stop();
+    return true;
   }
 }
